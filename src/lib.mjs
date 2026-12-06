@@ -56,7 +56,21 @@ export const no = (t = 'No') => `<span class="no">${icon('minus')}${t}</span>`;
 export const part = (t) => `<span class="part">${icon('clock')}${t}</span>`;
 
 /* ---------------- Navigation & layout ---------------- */
-export const NAV = [['/product/', 'Product'], ['/how-it-works/', 'How it works'], ['/solutions/', 'Solutions'], ['/technology/', 'Technology'], ['/security/', 'Security'], ['/pricing/', 'Pricing'], ['/about/', 'About']];
+export const NAV = [['/product/', 'Product'], ['/how-it-works/', 'How it works'], ['/solutions/', 'Solutions'], ['/technology/', 'Technology'], ['/security/', 'Security'], ['/pricing/', 'Pricing'], ['/about/', 'About'], ['/about/#team', 'Team']];
+
+export const initials = (name) => name.split(/\s+/).map((w) => w[0]).slice(0, 2).join('').toUpperCase();
+
+/** Founder cards, shown on the home page and the About page. */
+export function founderCards(c) {
+  return `<div class="team">${c.founders.map((f) => `
+    <article class="person">
+      ${f.photo ? `<img src="${esc(f.photo)}" alt="${esc(f.name)}" width="84" height="84" loading="lazy">` : `<span class="initials" aria-hidden="true">${esc(initials(f.name))}</span>`}
+      <h3>${esc(f.name)}</h3>
+      <span class="role">${esc(f.title)}, ${esc(c.name)}</span>
+      ${f.bio ? `<p>${esc(f.bio)}</p>` : ''}
+      ${f.linkedin ? `<a class="arrow-link" href="${esc(f.linkedin)}" rel="noopener" target="_blank">LinkedIn profile</a>` : ''}
+    </article>`).join('')}</div>`;
+}
 
 export function header(c, p) {
   return `<header class="site-header" data-header>
@@ -84,6 +98,7 @@ export function footer(c) {
       <div class="footer-brand">
         <a class="brand" href="/" aria-label="${esc(c.name)} home">${logoMark()}<span class="wordmark">${esc(c.name.toLowerCase())}</span></a>
         <p>Recyclable pack design and verified plastic recovery for consumer brands. First market: ${esc(c.firstMarket)}.</p>
+        ${c.founders.length ? `<p>Founded in ${c.foundedYear} by ${c.founders.map((f) => `<a href="/about/#team">${esc(f.name)}</a>, ${esc(f.title)}`).join('; ')}.</p>` : ''}
         <p><a href="mailto:${esc(c.email)}">${esc(c.email)}</a></p>
         ${c.address ? `<p>${esc(c.address)}</p>` : ''}
         ${c.companyLinkedin ? `<p><a href="${esc(c.companyLinkedin)}" rel="noopener">LinkedIn</a></p>` : ''}

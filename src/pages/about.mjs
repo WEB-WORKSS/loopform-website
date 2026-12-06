@@ -1,16 +1,9 @@
-import { icon, esc, ctaBand } from '../lib.mjs';
+import { icon, esc, ctaBand, founderCards } from '../lib.mjs';
 import { STATS } from './shared.mjs';
 
 function team(c) {
   if (!c.founders.length) return `<p class="lede">To speak with the team, email <a class="text-link" href="mailto:${esc(c.email)}">${esc(c.email)}</a>.</p>`;
-  return `<div class="team">${c.founders.map((f) => `
-    <article class="person">
-      ${f.photo ? `<img src="${esc(f.photo)}" alt="${esc(f.name)}" width="84" height="84" loading="lazy">` : `<span class="initials" aria-hidden="true">${esc(f.name.split(/\s+/).map((w) => w[0]).slice(0, 2).join('').toUpperCase())}</span>`}
-      <h3>${esc(f.name)}</h3>
-      <span class="role">${esc(f.title)}</span>
-      ${f.bio ? `<p>${esc(f.bio)}</p>` : ''}
-      ${f.linkedin ? `<a class="arrow-link" href="${esc(f.linkedin)}" rel="noopener" target="_blank">LinkedIn profile</a>` : ''}
-    </article>`).join('')}</div>
+  return `${founderCards(c)}
   <p class="mt-2 muted">To reach the team, email <a class="text-link" href="mailto:${esc(c.email)}">${esc(c.email)}</a>.</p>`;
 }
 

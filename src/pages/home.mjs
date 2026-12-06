@@ -1,4 +1,4 @@
-import { icon, badge, ctaBand, yes, no, part, packMock, chatPickupMock, ledgerMock, reviewMock } from '../lib.mjs';
+import { icon, badge, ctaBand, yes, no, part, packMock, chatPickupMock, ledgerMock, reviewMock, founderCards } from '../lib.mjs';
 import { STATS, SOURCE_NOTE, WHATSAPP } from './shared.mjs';
 
 const REDESIGN = { material: 'pet', colour: 'clear', label: 'washoff', cap: 'pp', recycled: 30 };
@@ -264,6 +264,18 @@ export default (c) => ({
   </div>
 </section>
 
+${c.founders.length ? `<section class="section section-white" id="team">
+  <div class="container split">
+    <div>
+      <span class="label"><span class="n">11</span>Team</span>
+      <h2>Who is building ${c.name}.</h2>
+      <p class="lede">${c.name} is led by ${c.founders.map((f) => `${f.name}, ${f.title}`).join(', and ')}.</p>
+      <div class="btn-row"><a class="btn btn-line" href="/about/#team">Meet the team</a><a class="arrow-link" href="mailto:${c.email}">Email the team</a></div>
+    </div>
+    <div class="reveal">${founderCards(c)}</div>
+  </div>
+</section>
+` : ''}
 ${ctaBand()}
 `
 });
