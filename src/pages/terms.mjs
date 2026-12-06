@@ -1,4 +1,4 @@
-﻿import { esc } from '../lib.mjs';
+import { esc } from '../lib.mjs';
 import { LEGAL_UPDATED } from './privacy.mjs';
 
 export default (c) => {

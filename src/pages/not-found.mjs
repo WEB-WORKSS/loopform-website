@@ -1,4 +1,4 @@
-﻿import { icon } from '../lib.mjs';
+import { icon } from '../lib.mjs';
 
 export default (c) => ({
   path: '/404.html',

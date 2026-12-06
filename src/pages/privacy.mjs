@@ -1,4 +1,4 @@
-﻿import { esc } from '../lib.mjs';
+import { esc } from '../lib.mjs';
 
 export const LEGAL_UPDATED = '6 December 2026';
 
