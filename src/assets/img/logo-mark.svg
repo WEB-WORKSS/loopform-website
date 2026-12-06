@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 32 32">
+  <title>Loopform</title>
+  <circle cx="16" cy="16" r="11" fill="none" stroke="#2b50e8" stroke-width="4" stroke-linecap="round" stroke-dasharray="54 69.1" transform="rotate(-90 16 16)"/>
+  <path d="M6.4 7.6 2.4 11.4l6.4 1.3z" fill="#2b50e8"/>
+  <rect x="12" y="12" width="8" height="8" rx="2" fill="#0f9e98"/>
+</svg>
