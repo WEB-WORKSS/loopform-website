@@ -1,4 +1,4 @@
-import { icon, badge, ctaBand, yes, no, part, packMock, chatPickupMock, ledgerMock, reviewMock, founderCards } from '../lib.mjs';
+import { esc, icon, badge, ctaBand, yes, no, part, packMock, chatPickupMock, ledgerMock, reviewMock, founderCards } from '../lib.mjs';
 import { STATS, SOURCE_NOTE, WHATSAPP } from './shared.mjs';
 
 const REDESIGN = { material: 'pet', colour: 'clear', label: 'washoff', cap: 'pp', recycled: 30 };
@@ -259,7 +259,8 @@ export default (c) => ({
       <div><dt>First market</dt><dd>${c.firstMarket}</dd></div>
       <div><dt>Stage</dt><dd>Building initial product</dd></div>
       ${c.founders.length ? `<div><dt>${c.founders[0].title}</dt><dd>${c.founders[0].name}</dd></div>` : ''}
-      <div><dt>Contact</dt><dd><a href="mailto:${c.email}">${c.email}</a></dd></div>
+      <div><dt>Contact</dt><dd><a href="mailto:${esc(c.email)}">${esc(c.email)}</a></dd></div>
+      ${c.companyLinkedin ? `<div><dt>Company page</dt><dd><a href="${esc(c.companyLinkedin)}" rel="noopener" target="_blank">${esc(c.name)} on LinkedIn</a></dd></div>` : ''}
     </dl>
   </div>
 </section>

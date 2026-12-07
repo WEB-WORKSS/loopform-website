@@ -7,8 +7,9 @@ Built from *Loopform: Business Concept and Strategy* (6 Dec 2026). These items n
 | Item | Current value | Why it matters |
 |---|---|---|
 | **Domain** | `loopform.site` | Taken from the concept doc, where it is only an *example*. It must be a domain you own and must match your AWS application email. |
-| **Business email** | `hello@loopform.site` | Also the doc's example. It must be a working mailbox on that domain. It appears on every page and in the structured data. |
+| **Business email** | `damilola@loopform.top` | Must be a working mailbox. It appears on every page and in the structured data. |
 | **Founder** | Damilola Taiwo, Founder & CEO | Shown on `/about/#team`, on the home page and in the structured data. Still missing: a **LinkedIn URL** and a **photo** (put it in `src/assets/img/team/`). Until then the card shows initials. |
+| **Company LinkedIn page** | `https://www.linkedin.com/company/loopform` | Shown as the company page near the founder on Home and About, in Company facts, Contact sidebar, footer, and structured data. |
 | **Legal entity and country** | none | Shown when provided. Without a country, the Terms have no governing-law clause. |
 | **Address / HQ** | none | Optional. |
 
@@ -33,4 +34,4 @@ Built from *Loopform: Business Concept and Strategy* (6 Dec 2026). These items n
 
 ## 4. Cross-page consistency
 
-Every page and the metadata read from `config.json`: Loopform · www.loopform.site · hello@loopform.site · founded 2026 · Damilola Taiwo, Founder & CEO · building initial product · first market Nigeria (pilots in Lagos) · AWS proposed only · pricing proposed. The build fails on broken internal links, missing anchors, more than one `<h1>`, or placeholder text.
+Every page and the metadata read from `config.json`: Loopform · www.loopform.site · damilola@loopform.top · founded 2026 · Damilola Taiwo, Founder & CEO · building initial product · first market Nigeria (pilots in Lagos) · AWS proposed only · pricing proposed. The build fails on broken internal links, missing anchors, more than one `<h1>`, or placeholder text.

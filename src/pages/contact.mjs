@@ -39,6 +39,7 @@ export default (c) => ({
       <div class="card">
         <h2 style="font-size:1.3rem">Email us directly</h2>
         <p><a class="text-link" href="mailto:${esc(c.email)}">${esc(c.email)}</a></p>
+        ${c.companyLinkedin ? `<p class="small muted" style="margin-top:10px">Company page: <a class="text-link" href="${esc(c.companyLinkedin)}" rel="noopener" target="_blank">${esc(c.name)} on LinkedIn</a></p>` : ''}
         ${c.address ? `<p class="muted">${esc(c.address)}</p>` : ''}
         <hr class="rule" style="margin:20px 0">
         <h3 style="font-size:1.05rem">What happens next</h3>

@@ -2,7 +2,7 @@ import { icon, esc, ctaBand, founderCards } from '../lib.mjs';
 import { STATS } from './shared.mjs';
 
 function team(c) {
-  if (!c.founders.length) return `<p class="lede">To speak with the team, email <a class="text-link" href="mailto:${esc(c.email)}">${esc(c.email)}</a>.</p>`;
+  if (!c.founders.length) return `<p class="lede">To speak with the team, email <a class="text-link" href="mailto:${esc(c.email)}">${esc(c.email)}</a>.</p>${c.companyLinkedin ? `<p><a class="arrow-link" href="${esc(c.companyLinkedin)}" rel="noopener" target="_blank">${esc(c.name)} company page on LinkedIn</a></p>` : ''}`;
   return `${founderCards(c)}
   <p class="mt-2 muted">To reach the team, email <a class="text-link" href="mailto:${esc(c.email)}">${esc(c.email)}</a>.</p>`;
 }
@@ -41,6 +41,7 @@ export default (c) => ({
         ${c.legalName ? `<div><dt>Legal entity</dt><dd>${esc(c.legalName)}${c.registrationCountry ? `, ${esc(c.registrationCountry)}` : ''}</dd></div>` : ''}
         ${c.address ? `<div><dt>Address</dt><dd>${esc(c.address)}</dd></div>` : ''}
         <div><dt>Email</dt><dd><a href="mailto:${esc(c.email)}">${esc(c.email)}</a></dd></div>
+        ${c.companyLinkedin ? `<div><dt>Company page</dt><dd><a href="${esc(c.companyLinkedin)}" rel="noopener" target="_blank">${esc(c.name)} on LinkedIn</a></dd></div>` : ''}
       </dl>
     </div>
   </div>
